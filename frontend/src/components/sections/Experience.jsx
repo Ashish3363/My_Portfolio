@@ -1,63 +1,68 @@
-import { motion } from 'framer-motion';
-import { Briefcase, ExternalLink } from 'lucide-react';
-import SectionHeader from '../ui/SectionHeader.jsx';
-import { experience } from '../../data/portfolio.js';
+import Section from '../ui/Section.jsx';
+import { currentWork, experience } from '../../data/portfolio.js';
+
+function Job({ role, company, period, subtitle, description, points, stack, link }) {
+  // "ARTPARK, IISc Bangalore" shows as a big name with the place on a smaller line below.
+  const [name, ...rest] = company.split(', ');
+  const place = rest.join(', ');
+
+  return (
+    <li className="grid gap-6 border-t border-ink/20 py-10 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-12">
+      <div className="md:col-span-4">
+        <p className="label text-accent">{period}</p>
+        <h3 className="mt-2 font-display text-4xl uppercase leading-[0.95]">{name}</h3>
+        {place && <p className="mt-1 font-display text-xl uppercase text-ink/70">{place}</p>}
+        <p className="mt-2 text-sm text-muted">{role}</p>
+      </div>
+      <div className="md:col-span-8">
+        {subtitle && <p className="font-medium">{subtitle}</p>}
+        {description && <p className="mt-3 text-sm leading-relaxed text-muted">{description}</p>}
+        {points?.length > 0 && (
+          <ul className="mt-6 grid gap-y-2.5 text-sm leading-relaxed">
+            {points.map((p) => (
+              <li key={p} className="flex items-start gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-accent" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        )}
+        {stack?.length > 0 && <p className="label mt-6 text-muted">{stack.join(' · ')}</p>}
+        {link && (
+          <a href={link} target="_blank" rel="noreferrer" className="label link mt-6 inline-block">
+            Certificate ↗
+          </a>
+        )}
+      </div>
+    </li>
+  );
+}
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-32 px-6 lg:px-10">
-      <div className="max-w-5xl mx-auto">
-        <SectionHeader
-          // eyebrow="04 — Experience"
-          title="Internship"
+    <Section id="experience" label="Experience">
+      <ul>
+        <Job
+          role={currentWork.role}
+          company={currentWork.title}
+          period={currentWork.period}
+          subtitle={currentWork.subtitle}
+          description={currentWork.description}
+          points={currentWork.highlights}
+          stack={currentWork.stack}
         />
-
-        <ol className="relative border-l border-white/15 pl-8 space-y-8 max-w-3xl mx-auto">
-          {experience.map((e, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="relative glass lift-card rounded-2xl p-6"
-            >
-              <span className="absolute -left-[44px] top-6 grid place-items-center w-8 h-8 rounded-full bg-gradient-to-br from-neural-500 to-synapse-500 shadow-[0_0_18px_-2px_rgba(6,182,212,0.6)]">
-                <Briefcase size={14} />
-              </span>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-xl font-semibold">{e.company}</h3>
-                <span className="text-xs font-mono text-neural-300/80">{e.period}</span>
-              </div>
-              <p className="text-neural-100/80 text-sm">{e.role}</p>
-              {e.description && (
-                <p className="mt-4 text-neural-100/85 text-sm leading-relaxed">
-                  {e.description}
-                </p>
-              )}
-              {e.link && (
-                <a
-                  href={e.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-neural-300 hover:text-white transition"
-                >
-                  View certificate <ExternalLink size={12} />
-                </a>
-              )}
-              <p className="mt-4 text-neural-100/60 text-xs font-mono">// worked on</p>
-              <ul className="mt-2 grid sm:grid-cols-2 gap-x-4 gap-y-2">
-                {e.work.map((w) => (
-                  <li key={w} className="flex items-start gap-2 text-sm text-neural-100/90">
-                    <span className="mt-2 inline-block w-1.5 h-1.5 rounded-full bg-synapse-400 shrink-0" />
-                    {w}
-                  </li>
-                ))}
-              </ul>
-            </motion.li>
-          ))}
-        </ol>
-      </div>
-    </section>
+        {experience.map((e) => (
+          <Job
+            key={e.company}
+            role={e.role}
+            company={e.company}
+            period={e.period}
+            description={e.description}
+            points={e.work}
+            link={e.link}
+          />
+        ))}
+      </ul>
+    </Section>
   );
 }

@@ -1,90 +1,49 @@
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import Corners from '../ui/Corners.jsx';
 import { profile } from '../../data/portfolio.js';
+
+function HeroLink({ href, icon, children }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="group inline-flex">
+      <span className="bg-accent px-3 py-1.5 font-display text-sm uppercase tracking-wide text-paper transition-colors group-hover:bg-ink">
+        {children}
+      </span>
+      <span className="grid w-7 place-items-center border border-accent bg-paper text-xs text-ink">{icon}</span>
+    </a>
+  );
+}
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center px-6 lg:px-10"
-    >
-      <div className="relative max-w-5xl mx-auto text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="section-label mb-6"
-        >
-          
-        </motion.p>
+    <section id="hero" className="flex min-h-svh flex-col justify-center pb-8 pt-24 md:pt-28">
+      <div className="relative border border-ink p-6 md:p-10">
+        <Corners className="text-accent" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-          className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05]"
-        >
-          {profile.name.split(' ').map((w, i) => (
-            <span key={i} className="inline-block mr-3">
-              {i === 1 ? <span className="neon-text">{w}</span> : w}
-            </span>
-          ))}
-        </motion.h1>
+        <h1 className="whitespace-normal font-display text-[11vw] uppercase leading-[0.92] md:text-6xl xl:text-7xl xl:whitespace-nowrap">
+          {profile.name}.
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-          className="mt-6 text-lg md:text-xl text-neural-100/90 font-mono"
-        >
-          {profile.roles.map((r, i) => (
-            <span key={r}>
-              {r}
-              {i < profile.roles.length - 1 && (
-                <span className="mx-3 text-neural-300/60">|</span>
-              )}
-            </span>
-          ))}
-        </motion.p>
+        <div className="mt-10 grid gap-8 border-t border-ink/20 pt-8 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
+          <div>
+            <p className="inline-flex">
+              <span className="bg-accent px-5 py-3 font-display uppercase tracking-wide text-paper">
+                {profile.title}
+              </span>
+            </p>
+            <p className="mt-6 max-w-xl text-base leading-relaxed md:text-xl">{profile.intro}</p>
+          </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7 }}
-          className="mt-6 text-base md:text-lg text-neural-50/90 max-w-2xl mx-auto italic"
-        >
-          "{profile.tagline}"
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.85 }}
-          className="mt-6 text-sm md:text-base text-neural-100/70 max-w-2xl mx-auto"
-        >
-          {profile.intro}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
-        >
-          <a href="#projects" className="btn-primary">
-            See projects <ArrowRight size={18} />
-          </a>
-        </motion.div>
-
-        {/* Scroll cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 1.4 }}
-          className="absolute -bottom-24 left-1/2 -translate-x-1/2"
-        >
-          <div className="w-[2px] h-16 bg-gradient-to-b from-neural-300 to-transparent animate-pulse" />
-        </motion.div>
+          <div className="flex flex-wrap gap-2 md:flex-nowrap">
+            <HeroLink href={profile.linkedin} icon="↗">
+              LinkedIn
+            </HeroLink>
+            <HeroLink href={profile.github} icon="↗">
+              GitHub
+            </HeroLink>
+            <HeroLink href={profile.resumeDownload} icon="↓">
+              Resume
+            </HeroLink>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,98 +1,97 @@
-import { motion } from 'framer-motion';
-import { Sparkles, Github, ExternalLink } from 'lucide-react';
-import SectionHeader from '../ui/SectionHeader.jsx';
+import Section from '../ui/Section.jsx';
+import Corners from '../ui/Corners.jsx';
 import { projects } from '../../data/portfolio.js';
 
-function ProjectCard({ p, i }) {
+const num = (i) => String(i + 1).padStart(2, '0');
+
+// A typographic "cover" so each project has a visual, even without screenshots.
+function Cover({ p, i, className = '' }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.6, delay: i * 0.08 }}
-      className="group relative glass lift-card rounded-2xl p-6 overflow-hidden"
+    <div
+      className={`relative aspect-[16/9] overflow-hidden ${className}`}
+      style={{ background: p.cover.bg, color: p.cover.fg }}
     >
-      <div
-        className={`absolute -top-24 -right-24 w-48 h-48 rounded-full bg-gradient-to-br ${p.accent} opacity-25 blur-3xl group-hover:opacity-40 transition`}
-      />
-      <div className="relative">
-        <div className="flex items-center gap-2">
-          {/* <Sparkles size={14} className="text-neural-300" /> */}
-          <span className="section-label">project · {String(i + 1).padStart(2, '0')}</span>
-        </div>
-        <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">
-          {p.title}
-        </h3>
-        <p className="mt-2 text-neural-100/80 text-sm leading-relaxed">{p.blurb}</p>
+      <Corners />
+      <span className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[8rem] leading-none opacity-15">
+        {num(i)}
+      </span>
+      <p className="label absolute left-7 top-7 leading-snug">
+        Project {num(i)}
+        <br />
+        {p.category}
+      </p>
+      <p aria-hidden="true" className="absolute bottom-11 left-7 right-7 font-display text-3xl uppercase leading-[0.9] lg:text-4xl">
+        {p.title.trim()}
+      </p>
+    </div>
+  );
+}
 
-        <ul className="mt-5 space-y-2">
-          {p.bullets.map((b) => (
-            <li key={b} className="flex items-start gap-2 text-sm text-neural-100/85">
-              <span className="mt-2 inline-block w-1.5 h-1.5 rounded-full bg-neural-300 shrink-0" />
-              {b}
-            </li>
-          ))}
-        </ul>
+function Head({ p, i }) {
+  return (
+    <>
+      <p className="label">
+        <span className="text-accent">{num(i)}</span>
+        <span className="ml-3 text-muted">{p.category}</span>
+      </p>
+      <h3 className="mt-2 font-display text-3xl uppercase leading-none md:text-2xl lg:text-3xl">
+        {p.title.trim()}
+      </h3>
+    </>
+  );
+}
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {p.stack.map((s) => (
-            <span key={s} className="chip">
-              {s}
-            </span>
-          ))}
-        </div>
-
-        <p className="mt-6 italic text-neural-50/90 text-sm">"{p.tagline}"</p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-5">
+function Body({ p, noLine = '' }) {
+  return (
+    <div className={`mt-4 flex flex-1 flex-col border-b border-ink/20 pb-6 ${noLine}`}>
+      {/* The description grows, so the links and the line below them line up in every card. */}
+      <p className="max-w-md flex-1 text-sm leading-relaxed text-muted">{p.blurb}</p>
+      <div className="mt-5">
+        <p className="label text-muted">{p.stack.join(' · ')}</p>
+        <div className="label mt-4 flex gap-6">
           {p.link && (
-            <a
-              href={p.link}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-mono text-neural-300 hover:text-white transition"
-            >
-              {p.link.includes('github.com') ? (
-                <Github size={14} />
-              ) : (
-                <ExternalLink size={14} />
-              )}
-              View on {p.link.includes('github.com') ? 'GitHub' : 'site'}
+            <a href={p.link} target="_blank" rel="noreferrer" className="link">
+              GitHub ↗
             </a>
           )}
           {p.demo && (
-            <a
-              href={p.demo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-mono text-neural-300 hover:text-white transition"
-            >
-              <ExternalLink size={14} />
-              Go and Visit
+            <a href={p.demo} target="_blank" rel="noreferrer" className="link">
+              Live site ↗
             </a>
           )}
         </div>
       </div>
-    </motion.article>
+    </div>
   );
 }
 
 export default function Projects() {
-  return (
-    <section id="projects" className="relative py-32 px-6 lg:px-10">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          // eyebrow="03 — AI Projects Lab"
-          title="My Projects"
-          subtitle="Built, debugged, and shipped."
-        />
+  // On wide screens the last row has 1 or 2 cards; those skip the bottom line,
+  // since the next section already starts with its own line.
+  const lastRowStart = projects.length - (projects.length % 2 || 2);
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} p={p} i={i} />
-          ))}
-        </div>
-      </div>
-    </section>
+  return (
+    <Section id="work" label="Projects">
+      <ul className="grid gap-16 md:grid-cols-2 md:gap-x-12 md:gap-y-20">
+        {projects.map((p, i) => (
+          <li key={p.id} className="flex flex-col">
+            <Cover p={p} i={i} />
+            <div className="mt-6 flex flex-1 flex-col">
+              <Head p={p} i={i} />
+              <Body
+                p={p}
+                noLine={
+                  i === projects.length - 1
+                    ? 'border-b-0'
+                    : i >= lastRowStart
+                      ? 'md:border-b-0'
+                      : ''
+                }
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
