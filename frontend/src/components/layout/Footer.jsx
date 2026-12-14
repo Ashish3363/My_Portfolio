@@ -2,14 +2,20 @@ import { profile } from '../../data/portfolio.js';
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/5 mt-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-8 flex items-center justify-center gap-4">
-        <p className="text-xs text-neural-100/60 font-mono text-center">
-          © {new Date().getFullYear()} {profile.name}
+    <footer className="mx-auto mt-24 max-w-6xl px-5 md:px-8">
+      <div className="label flex flex-wrap items-center justify-between gap-2 border-t border-ink py-6 text-muted">
+        <p className="flex items-center gap-3">
+          <span
+            className="grid h-7 w-7 place-items-center bg-accent font-display text-sm not-italic tracking-normal text-ink"
+            aria-hidden="true"
+          >
+            AK
+          </span>
+          Designed and developed by {profile.name}
         </p>
-        {/* <p className="text-xs text-neural-100/40 font-mono italic">
-          "This is not just a portfolio. This is how my mind builds the future."
-        </p> */}
+        <a href="#hero" className="hover:text-accent">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

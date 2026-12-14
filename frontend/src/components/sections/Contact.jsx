@@ -1,8 +1,7 @@
 import emailjs from "@emailjs/browser";
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, FileDown, Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import SectionHeader from '../ui/SectionHeader.jsx';
+import Section, { BigTitle } from '../ui/Section.jsx';
+import Corners from '../ui/Corners.jsx';
 import { profile } from '../../data/portfolio.js';
 
 const initial = { name: '', email: '', message: '' };
@@ -57,132 +56,83 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-32 px-6 lg:px-10">
-      <div className="max-w-5xl mx-auto">
-        <SectionHeader
-          // eyebrow="07 — Contact Portal"
-          title="Let's build intelligent systems together."
-        />
-
-        <div className="grid lg:grid-cols-2 gap-8">
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6 }}
-            className="glass lift-card rounded-2xl p-8"
+    <Section id="contact" label="Contact">
+      <div className="relative grid gap-8 bg-ink p-6 text-paper md:grid-cols-2 md:gap-10 md:p-10">
+        <Corners />
+        <div>
+          <BigTitle>Let's build something.</BigTitle>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/70">
+            Open to full-time roles, freelance work and collaborations. Email is the fastest way to
+            reach me.
+          </p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="mt-6 inline-block border-b border-accent pb-1 text-lg transition-colors hover:text-accent"
           >
-            <h3 className="font-display text-xl font-semibold mb-1">Reach out</h3>
-            <p className="text-sm text-neural-100/70">
-              Open to opportunities, collaborations, and hard problems.
-            </p>
-            <div className="mt-6 space-y-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="flex items-center gap-3 p-3 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition"
-              >
-                <Mail size={18} className="text-neural-300" />
-                <span className="font-mono text-sm">{profile.email}</span>
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 p-3 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition"
-              >
-                <Github size={18} className="text-neural-300" />
-                <span className="font-mono text-sm">GitHub</span>
-              </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 p-3 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition"
-              >
-                <Linkedin size={18} className="text-neural-300" />
-                <span className="font-mono text-sm">LinkedIn</span>
-              </a>
-              <a
-                href={profile.resume}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 p-3 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition"
-              >
-                <FileDown size={18} className="text-neural-300" />
-                <span className="font-mono text-sm">Resume</span>
-              </a>
-            </div>
+            {profile.email} ↗
+          </a>
+          <div className="label mt-6 flex flex-wrap gap-6 text-paper/70">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-accent">
+              GitHub ↗
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-accent">
+              LinkedIn ↗
+            </a>
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="hover:text-accent">
+              Resume ↗
+            </a>
+          </div>
+        </div>
 
-            <p className="mt-10 text-center italic text-neural-50/80 text-sm">
-              {/* "This is not just a portfolio. This is how my mind builds the future." */}
-            </p>
-          </motion.div>
+        <form onSubmit={onSubmit} className="grid content-start gap-4">
+          <label className="label block text-paper/70">
+            Name
+            <input
+              name="name"
+              value={form.name}
+              onChange={onChange}
+              className="field font-body text-base normal-case tracking-normal"
+              autoComplete="name"
+            />
+          </label>
+          <label className="label block text-paper/70">
+            Email
+            <input
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={onChange}
+              className="field font-body text-base normal-case tracking-normal"
+              autoComplete="email"
+            />
+          </label>
+          <label className="label block text-paper/70">
+            Message
+            <textarea
+              name="message"
+              rows={3}
+              value={form.message}
+              onChange={onChange}
+              className="field resize-none font-body text-base normal-case tracking-normal"
+            />
+          </label>
 
-          <motion.form
-            onSubmit={onSubmit}
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="glass lift-card rounded-2xl p-8 flex flex-col gap-4"
-          >
-            <label className="block">
-              <span className="section-label">Your name</span>
-              <input
-                name="name"
-                value={form.name}
-                onChange={onChange}
-                className="mt-2 w-full bg-black/40 border border-white/10 focus:border-neural-300/60 rounded-xl px-4 py-3 outline-none transition"
-                placeholder="Ashish"
-                autoComplete="name"
-              />
-            </label>
-            <label className="block">
-              <span className="section-label">Email</span>
-              <input
-                name="email"
-                type="email"
-                value={form.email}
-                onChange={onChange}
-                className="mt-2 w-full bg-black/40 border border-white/10 focus:border-neural-300/60 rounded-xl px-4 py-3 outline-none transition"
-                placeholder="you@gmail.com"
-                autoComplete="email"
-              />
-            </label>
-            <label className="block">
-              <span className="section-label">Message</span>
-              <textarea
-                name="message"
-                rows={5}
-                value={form.message}
-                onChange={onChange}
-                className="mt-2 w-full bg-black/40 border border-white/10 focus:border-neural-300/60 rounded-xl px-4 py-3 outline-none transition resize-none"
-                placeholder="Tell me about the problem you'd like to solve."
-              />
-            </label>
-
+          <div className="flex flex-wrap items-center gap-4">
             <button
               type="submit"
               disabled={status.state === 'loading'}
-              className="btn-primary justify-center disabled:opacity-60"
+              className="inline-flex disabled:opacity-60"
             >
-              <Send size={16} />
-              {status.state === 'loading' ? 'Sending…' : 'Send a message'}
+              <span className="bg-accent px-5 py-3 font-display uppercase tracking-wide text-paper">
+                {status.state === 'loading' ? 'Sending...' : 'Send message'}
+              </span>
+              <span className="grid w-12 place-items-center bg-paper text-ink">↗</span>
             </button>
-
-            {status.state === 'success' && (
-              <p className="flex items-center gap-2 text-emerald-300 text-sm">
-                <CheckCircle2 size={16} /> {status.msg}
-              </p>
-            )}
-            {status.state === 'error' && (
-              <p className="flex items-center gap-2 text-rose-300 text-sm">
-                <AlertCircle size={16} /> {status.msg}
-              </p>
-            )}
-          </motion.form>
-        </div>
+            {status.state === 'success' && <p className="text-sm text-green-700">{status.msg}</p>}
+            {status.state === 'error' && <p className="text-sm text-accent">{status.msg}</p>}
+          </div>
+        </form>
       </div>
-    </section>
+    </Section>
   );
 }
