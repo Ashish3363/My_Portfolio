@@ -9,7 +9,7 @@ export const profile = {
   email: 'ashishsingh3363@gmail.com',
   github: 'https://github.com/Ashish3363',
   linkedin: 'https://www.linkedin.com/in/ashish-kumar-772797231/',
-  resume: 'https://drive.google.com/file/d/1-2PbaNrSOuHHRNAsxdMlgJPFJR9sDQyJ/view?usp=sharing',
+  resume: 'https://drive.google.com/file/d/1VMm0enS-ylC4k9IGiaZDlsx0bfAyauHC/view?usp=sharing',
   // Direct download link for the same file.
   resumeDownload: 'https://drive.google.com/uc?export=download&id=1-2PbaNrSOuHHRNAsxdMlgJPFJR9sDQyJ',
 };
