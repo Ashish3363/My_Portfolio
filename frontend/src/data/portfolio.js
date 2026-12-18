@@ -11,7 +11,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ashish-kumar-772797231/',
   resume: 'https://drive.google.com/file/d/1VMm0enS-ylC4k9IGiaZDlsx0bfAyauHC/view?usp=sharing',
   // Direct download link for the same file.
-  resumeDownload: 'https://drive.google.com/uc?export=download&id=1-2PbaNrSOuHHRNAsxdMlgJPFJR9sDQyJ',
+  resumeDownload: 'https://drive.google.com/file/d/1VMm0enS-ylC4k9IGiaZDlsx0bfAyauHC/view?usp=sharing',
 };
 
 export const about = {
