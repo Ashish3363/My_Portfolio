@@ -57,9 +57,9 @@ export default function Contact() {
 
   return (
     <Section id="contact" label="Contact">
-      <div className="relative grid gap-8 bg-ink p-6 text-paper md:grid-cols-2 md:gap-10 md:p-10">
+      <div className="relative grid gap-8 bg-ink p-7 text-paper sm:p-10 md:grid-cols-2 md:gap-10">
         <Corners />
-        <div>
+        <div className="min-w-0">
           <BigTitle>Let's build something.</BigTitle>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/70">
             Open to full-time roles, freelance work and collaborations. Email is the fastest way to
@@ -67,18 +67,19 @@ export default function Contact() {
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-6 inline-block border-b border-accent pb-1 text-lg transition-colors hover:text-accent"
+            className="mt-5 inline-flex min-h-[44px] max-w-full items-center gap-1.5 border-b border-accent text-sm transition-colors hover:text-accent min-[390px]:text-base md:text-lg"
           >
-            {profile.email} ↗
+            <span className="whitespace-nowrap">{profile.email}</span>
+            <span aria-hidden="true" className="shrink-0">↗</span>
           </a>
-          <div className="label mt-6 flex flex-wrap gap-6 text-paper/70">
-            <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-accent">
+          <div className="label mt-3 flex flex-wrap gap-x-4 gap-y-0 text-paper/70 sm:gap-x-6">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center hover:text-accent">
               GitHub ↗
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-accent">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center hover:text-accent">
               LinkedIn ↗
             </a>
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="hover:text-accent">
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center hover:text-accent">
               Resume ↗
             </a>
           </div>

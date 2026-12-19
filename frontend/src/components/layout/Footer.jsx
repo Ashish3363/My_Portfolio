@@ -13,7 +13,7 @@ export default function Footer() {
           </span>
           Designed and developed by {profile.name}
         </p>
-        <a href="#hero" className="hover:text-accent">
+        <a href="#hero" className="inline-flex min-h-[44px] items-center hover:text-accent">
           Back to top ↑
         </a>
       </div>

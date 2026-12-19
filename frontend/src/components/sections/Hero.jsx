@@ -3,11 +3,11 @@ import { profile } from '../../data/portfolio.js';
 
 function HeroLink({ href, icon, children }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="group inline-flex">
-      <span className="bg-accent px-3 py-1.5 font-display text-sm uppercase tracking-wide text-paper transition-colors group-hover:bg-ink">
+    <a href={href} target="_blank" rel="noreferrer" className="group inline-flex min-h-[44px] items-stretch">
+      <span className="flex items-center bg-accent px-3.5 py-2 font-display text-sm uppercase tracking-wide text-paper transition-colors group-hover:bg-ink">
         {children}
       </span>
-      <span className="grid w-7 place-items-center border border-accent bg-paper text-xs text-ink">{icon}</span>
+      <span className="grid w-9 place-items-center border border-accent bg-paper text-xs text-ink">{icon}</span>
     </a>
   );
 }
@@ -15,7 +15,7 @@ function HeroLink({ href, icon, children }) {
 export default function Hero() {
   return (
     <section id="hero" className="flex min-h-svh flex-col justify-center pb-8 pt-24 md:pt-28">
-      <div className="relative border border-ink p-6 md:p-10">
+      <div className="relative border border-ink p-7 sm:p-10">
         <Corners className="text-accent" />
 
         <h1 className="whitespace-normal font-display text-[11vw] uppercase leading-[0.92] md:text-6xl xl:text-7xl xl:whitespace-nowrap">

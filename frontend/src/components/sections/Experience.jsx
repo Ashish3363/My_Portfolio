@@ -29,7 +29,7 @@ function Job({ role, company, period, subtitle, description, points, stack, link
         )}
         {stack?.length > 0 && <p className="label mt-6 text-muted">{stack.join(' · ')}</p>}
         {link && (
-          <a href={link} target="_blank" rel="noreferrer" className="label link mt-6 inline-block">
+          <a href={link} target="_blank" rel="noreferrer" className="label link mt-4 inline-flex min-h-[44px] items-center">
             Certificate ↗
           </a>
         )}
