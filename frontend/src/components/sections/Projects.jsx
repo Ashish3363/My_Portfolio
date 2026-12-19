@@ -8,19 +8,22 @@ const num = (i) => String(i + 1).padStart(2, '0');
 function Cover({ p, i, className = '' }) {
   return (
     <div
-      className={`relative aspect-[16/9] overflow-hidden ${className}`}
+      className={`relative aspect-[4/3] overflow-hidden min-[420px]:aspect-[16/9] ${className}`}
       style={{ background: p.cover.bg, color: p.cover.fg }}
     >
       <Corners />
       <span className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[8rem] leading-none opacity-15">
         {num(i)}
       </span>
-      <p className="label absolute left-7 top-7 leading-snug">
+      <p className="label absolute left-6 top-6 leading-snug sm:left-7 sm:top-7">
         Project {num(i)}
         <br />
         {p.category}
       </p>
-      <p aria-hidden="true" className="absolute bottom-11 left-7 right-7 font-display text-3xl uppercase leading-[0.9] lg:text-4xl">
+      <p
+        aria-hidden="true"
+        className="absolute bottom-7 left-6 right-6 font-display text-2xl uppercase leading-[0.95] sm:bottom-10 sm:left-7 sm:right-7 sm:text-3xl md:text-2xl lg:text-3xl xl:text-4xl"
+      >
         {p.title.trim()}
       </p>
     </div>
@@ -48,14 +51,14 @@ function Body({ p, noLine = '' }) {
       <p className="max-w-md flex-1 text-sm leading-relaxed text-muted">{p.blurb}</p>
       <div className="mt-5">
         <p className="label text-muted">{p.stack.join(' · ')}</p>
-        <div className="label mt-4 flex gap-6">
+        <div className="label mt-2 flex flex-wrap gap-x-6 gap-y-1">
           {p.link && (
-            <a href={p.link} target="_blank" rel="noreferrer" className="link">
+            <a href={p.link} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">
               GitHub ↗
             </a>
           )}
           {p.demo && (
-            <a href={p.demo} target="_blank" rel="noreferrer" className="link">
+            <a href={p.demo} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">
               Live site ↗
             </a>
           )}
